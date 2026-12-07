@@ -1,7 +1,7 @@
 """Run the full study: every method x noise level x seed, then metrics, tables and figures.
 
-    python src/evaluate.py            # full study (~25 min on 4 CPU cores)
-    python src/evaluate.py --quick    # smoke test with short training
+    python src/evaluate.py            # full study (~1.5 h on 4 CPU cores)
+    python src/evaluate.py --quick    # smoke test with short training (~2 min)
 """
 import argparse
 import json
