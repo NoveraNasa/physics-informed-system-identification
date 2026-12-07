@@ -1,5 +1,7 @@
 # Physics-Informed Neural Networks for System Identification of a Nonlinear Mass-Spring-Damper
 
+> **Scope.** This is a simplified mechanical system identification benchmark *inspired by* MEMS gyroscope dynamics. It is **not** a complete MEMS gyroscope model. A single-degree-of-freedom Duffing resonator captures the main features of one gyroscope proof-mass axis: a lightly damped resonant mode, a stiffening (hardening) spring at large amplitudes, and harmonic drive excitation. A realistic gyroscope model would also need coupled drive and sense axes, Coriolis coupling from the input rotation rate, and typically quadrature and electrostatic effects.
+
 This repo compares three ways to identify a **hardening Duffing oscillator** from noisy displacement measurements:
 
 1. **Conventional nonlinear least squares (NLS)**, which fits an ODE simulation to the data.
@@ -90,7 +92,7 @@ All values are mean ± std over 3 seeds. The full tables are in [`results/summar
 
 **Trade-off: extending the collocation domain.** Enforcing the physics on unseen excitations (PINN-ext) cuts the surrogate's extrapolation error about 7× (1.11 → 0.16) without any extra data. But spreading a fixed network capacity over a larger domain raises the residual. That raises the parameter bias (c is off by about 10%) and so worsens PINN-ext-ODE. You can trade surrogate coverage against identification accuracy. Choose the collocation domain based on which of the two you need.
 
-**Limitations.** This is a single, exactly specified model class with displacement-only data and known initial conditions. The study does not probe chaotic regimes, coexisting attractors or jump phenomena. Each configuration has 3 seeds. The PINN results depend on the network size, the residual weight λ, and the training budget. In tuning, a 4×128 network did not reduce the bias, while restricting collocation to the training hull did. Natural next steps are L-BFGS fine-tuning, residual-adaptive collocation, and model-form error (for example, fitting a cubic model to data that contains quadratic stiffness).
+**Limitations.** As a MEMS-inspired benchmark, this study models only a single drive-like axis. It has no sense axis, Coriolis coupling, rotation-rate estimation, quadrature error or electrostatic nonlinearity, so the results say nothing directly about gyroscope rate sensing. It is a single, exactly specified model class with displacement-only data and known initial conditions. The study does not probe chaotic regimes, coexisting attractors or jump phenomena. Each configuration has 3 seeds. The PINN results depend on the network size, the residual weight λ, and the training budget. In tuning, a 4×128 network did not reduce the bias, while restricting collocation to the training hull did. Natural next steps are L-BFGS fine-tuning, residual-adaptive collocation, and model-form error (for example, fitting a cubic model to data that contains quadratic stiffness).
 
 ## 5. Reproduce
 
